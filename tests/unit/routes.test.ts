@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildStaticPaths, listingHref, parseHubPath, withHubBase } from '@/lib/routes';
+import { buildStaticPaths, listingHref, parseHubPath, withHubBase } from '@/lib/routes.ts';
 
 const ctx = {
   slugs: new Set(['claude-code-vs-opencode']),

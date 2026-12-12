@@ -1,10 +1,10 @@
-// Speed budget: every HTML page in out/ must load at most 300 KB of gzipped JavaScript before user action
+// Speed budget: every HTML page in dist/ must load at most 300 KB of gzipped JavaScript before user action
 // (docs and blog sites budget, grill round 19 f2). Same method as oriz-documents/scripts/check-budget.ts.
 //
 // Measurement rule (same as round18/public-sites.md and oriz-pdf/scripts/check-budget.ts):
 // - First-load JS = every <script src="*.js"> plus every <link rel="preload|modulepreload" href="*.js">
 //   on the page, plus the static ES imports they pull in, followed recursively and deduplicated per page.
-// - URLs under /blog/ai/_next/ (basePath, see next.config.mjs) map to files under out/_next/.
+// - URLs under /blog/ai/_astro/ (basePath, see next.config.mjs) map to files under dist/_astro/.
 // - <script nomodule> is skipped: modern browsers never load it.
 // - Inline <script> bodies count too, except JSON (application/ld+json, JSON data) and the Next.js RSC
 //   payload (self.__next_f.push(...)). round18 listed the RSC payload separately, so it is printed as info
@@ -18,8 +18,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const BUDGET_BYTES = 300 * 1024;
-const PREFIXES: readonly string[] = ['/blog/ai/_next/'];
-const out = resolve(process.cwd(), process.argv[2] ?? 'out');
+const PREFIXES: readonly string[] = ['/blog/ai/_astro/'];
+const out = resolve(process.cwd(), process.argv[2] ?? 'dist');
 
 if (!existsSync(out)) {
   console.error(`Missing ${out}. Run pnpm build first.`);

@@ -20,18 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # pnpm version comes from packageManager in package.json.
-      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm test
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
       # postbuild fails above 19,000 output files and on unprefixed /_next/ URLs.
-      - run: pnpm build
+      - run: npm run build
       - name: Speed budget (300 KB gzip first-load JS per page, blog sites)
-        run: pnpm check:budget
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
+        run: npm run check:budget
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

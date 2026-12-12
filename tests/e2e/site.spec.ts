@@ -7,14 +7,14 @@ test('hub home lists categories and guides', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Coding agents/ }).first()).toBeVisible();
 });
 
-test('post page has TL;DR, table of contents, sources and JSON-LD', async ({ page }) => {
+test('post page has TL;DR, sources and JSON-LD', async ({ page }) => {
   await page.goto('/blog/ai/ai-assistants-india-guide/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('AI Assistants in India');
   await expect(page.getByLabel('TL;DR')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
-  const types = await page.locator('script[type="application/ld+json"]').allTextContents();
-  expect(types.join(' ')).toContain('"Article"');
-  expect(types.join(' ')).toContain('"FAQPage"');
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
+  expect(ld).toContain('"Article"');
+  expect(ld).toContain('"FAQPage"');
 });
 
 test('glossary popover opens without leaving the page', async ({ page }) => {

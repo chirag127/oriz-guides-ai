@@ -8,7 +8,7 @@ import {
   paginateItems,
   resolveHubHref,
   sortPosts,
-} from '@/lib/blog';
+} from '@/lib/blog.ts';
 
 function post(overrides: Partial<PostSummary>): PostSummary {
   return {

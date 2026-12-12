@@ -12,20 +12,19 @@ The AI tools and automation blog hub at `oriz.in/blog/ai/`. Read `okf/index.md` 
 
 ## Stack
 
-- Next.js 16.5.1 static export, `basePath: '/blog/ai'`, webpack build. Fumadocs MDX 16 (macro API in `lib/source.ts`) and Fumadocs UI styles.
-- Shell, SEO, consent and ads come from oriz-kit tarballs in `vendor/` (`file:` dependencies).
-- Pagefind search, built after `next build`. Assets-only Cloudflare Worker `oriz-blog-ai`.
+- Astro 7 static site, `base: '/blog/ai'`, MDX content collection in `content/`, Tailwind v4, shell from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to ../oriz-kit).
+- Build with npm, not pnpm: `npm install --legacy-peer-deps && npm run build`. Output goes to `dist/`. Assets-only Cloudflare Worker `oriz-blog-ai`.
 
 ## Commands
 
 | Job | Command | Healthy output (tail) |
 | --- | --- | --- |
-| Type-check | `pnpm typecheck` | exit 0 |
-| Lint | `pnpm lint` | `No fixes applied.` |
-| Unit tests | `pnpm test` | `Test Files  N passed (N)` |
-| Build | `pnpm build` | `postbuild: N output files (limit 19000) ...` |
-| JS budget | `pnpm check:budget` | `Budget OK (limit 300 KB gzip per page, N pages)` |
-| End-to-end | `pnpm test:e2e` | `N passed` |
+| Type-check | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | `No fixes applied.` |
+| Unit tests | `npm run test` | `Test Files  N passed (N)` |
+| Build | `npm run build` | `postbuild: N output files (limit 19000) ...` |
+| JS budget | `npm run check:budget` | `Budget OK (limit 300 KB gzip per page, N pages)` |
+| End-to-end | `npm run test:e2e` | `N passed` |
 
 ## Rules
 

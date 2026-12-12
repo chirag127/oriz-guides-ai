@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { AI_GLOSSARY } from '@/lib/glossary';
-import { remarkGlossary } from '@/lib/remark-glossary';
-import { resolveToolLink } from '@/lib/tools';
+import { AI_GLOSSARY } from '@/lib/glossary.ts';
+import { remarkGlossary } from '@/lib/remark-glossary.ts';
+import { resolveToolLink } from '@/lib/tools.ts';
 
 interface Node {
   type: string;
