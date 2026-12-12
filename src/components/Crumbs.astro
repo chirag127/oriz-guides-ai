@@ -1,16 +1,9 @@
 ---
+import CrumbsView from './views/CrumbsView.tsx'
+
 interface Props {
   items: { title: string; href?: string }[]
 }
 const { items } = Astro.props
 ---
-<nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted-foreground">
-  <ol class="flex flex-wrap items-center gap-1.5">
-    {items.map((c, i) => (
-      <li class="inline-flex items-center gap-1.5">
-        {i > 0 && <span aria-hidden="true">/</span>}
-        {c.href && i < items.length - 1 ? <a href={c.href} class="hover:underline">{c.title}</a> : <span aria-current={i === items.length - 1 ? 'page' : undefined} class="text-foreground">{c.title}</span>}
-      </li>
-    ))}
-  </ol>
-</nav>
+<CrumbsView items={items} />

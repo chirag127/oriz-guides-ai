@@ -1,4 +1,6 @@
 ---
+import { badgeVariants } from '@chirag127/oriz-shell/ui/badge'
+import { cn } from '@chirag127/oriz-shell'
 import Crumbs from './Crumbs.astro'
 import Pagination from './Pagination.astro'
 import PostGrid from './PostGrid.astro'
@@ -29,7 +31,7 @@ const { title, description, crumbs, base, page, totalPages, totalItems, posts, c
 {chips.length > 0 && (
   <nav aria-label="Subcategories" class="mt-4 flex flex-wrap gap-2">
     {chips.map((c) => (
-      <a href={withBase(listingHref(c.href, 1))} aria-current={c.active ? 'page' : undefined} class:list={['rounded-full border px-3 py-1 text-sm hover:bg-muted', c.active ? 'bg-muted font-medium' : 'text-muted-foreground']}>{c.title} <span class="tabular-nums">({c.count})</span></a>
+      <a href={withBase(listingHref(c.href, 1))} aria-current={c.active ? 'page' : undefined} class={cn(badgeVariants({ variant: c.active ? 'default' : 'outline' }), 'h-7 px-3 text-sm')}>{c.title} <span class="tabular-nums">({c.count})</span></a>
     ))}
   </nav>
 )}

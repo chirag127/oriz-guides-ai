@@ -1,5 +1,6 @@
 ---
 import Crumbs from '@/components/Crumbs.astro'
+import GlossaryCardView from '@/components/views/GlossaryCardView.tsx'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { AI_GLOSSARY } from '@/lib/glossary.ts'
 import { withBase } from '@/lib/site.ts'
@@ -10,14 +11,18 @@ const entries = [...AI_GLOSSARY].sort((a, b) => a.term.localeCompare(b.term, 'en
   <Crumbs items={[{ title: 'Blog', href: 'https://oriz.in/blog/' }, { title: 'AI', href: withBase('/') }, { title: 'Glossary' }]} />
   <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">AI glossary</h1>
   <p class="mt-2 text-lg text-muted-foreground">Short definitions of the terms used across these guides. In a post, the first use of each term opens the same definition in a popover.</p>
-  <dl class="mt-6 grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr))">
+  <ul class="mt-6 grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr))">
     {entries.map((e) => (
-      <div id={e.id} class="scroll-mt-4 rounded-lg border bg-card p-4">
-        <dt class="text-lg font-semibold">{e.term}{e.aliases?.length ? <span class="text-sm font-normal text-muted-foreground"> ({e.aliases.join(', ')})</span> : null}</dt>
-        <dd class="mt-1">{e.short}</dd>
-        <dd class="mt-1 text-sm text-muted-foreground">{e.detail}</dd>
-        {e.learnMoreSlug && <dd class="mt-2 text-sm"><a class="font-medium underline underline-offset-4" href={withBase(`/${e.learnMoreSlug}/`)}>Read the guide</a></dd>}
-      </div>
+      <li>
+        <GlossaryCardView
+          id={e.id}
+          term={e.term}
+          aliases={e.aliases?.length ? e.aliases.join(', ') : undefined}
+          short={e.short}
+          detail={e.detail}
+          guideHref={e.learnMoreSlug ? withBase(`/${e.learnMoreSlug}/`) : undefined}
+        />
+      </li>
     ))}
-  </dl>
+  </ul>
 </BaseLayout>

@@ -1,4 +1,6 @@
 ---
+import CalloutView from './views/CalloutView.tsx'
+
 interface Props {
   type?: string
   title?: string
@@ -15,10 +17,4 @@ const tone: Record<string, string> = {
   success: 'border-emerald-500/50 bg-emerald-500/10',
 }
 ---
-<div role="note" class:list={['not-prose my-6 rounded-lg border p-4', tone[type] ?? tone.note]}>
-  {title && <p class="mb-1 font-semibold">{title}</p>}
-  <div class="callout-body"><slot /></div>
-</div>
-<style>
-  .callout-body :global(p + p) { margin-top: 0.6rem; }
-</style>
+<CalloutView title={title} tone={tone[type] ?? tone.note}><slot /></CalloutView>

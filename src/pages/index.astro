@@ -1,5 +1,5 @@
 ---
-import PostCard from '@/components/PostCard.astro'
+import CardLinkView from '@/components/views/CardLinkView.tsx'
 import PostGrid from '@/components/PostGrid.astro'
 import Pagination from '@/components/Pagination.astro'
 import Crumbs from '@/components/Crumbs.astro'
@@ -28,11 +28,12 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
       const cat = getCategory(slug)
       return (
         <li>
-          <a href={withBase(`/${slug}/`)} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
-            <p class="text-lg font-semibold">{cat?.shortName ?? slug}</p>
-            <p class="mt-1 line-clamp-2 text-sm text-muted-foreground">{cat?.description}</p>
-            <p class="mt-2 text-xs text-muted-foreground">{count} {count === 1 ? 'guide' : 'guides'}</p>
-          </a>
+          <CardLinkView
+            href={withBase(`/${slug}/`)}
+            title={cat?.shortName ?? slug}
+            description={cat?.description}
+            meta={`${count} ${count === 1 ? 'guide' : 'guides'}`}
+          />
         </li>
       )
     })}

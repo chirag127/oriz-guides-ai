@@ -1,6 +1,8 @@
 ---
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card'
 import Listing from '@/components/Listing.astro'
 import PostCard from '@/components/PostCard.astro'
+import NoticeView from '@/components/views/NoticeView.tsx'
 import Callout from '@/components/Callout.astro'
 import Chart from '@/components/Chart.astro'
 import Crumbs from '@/components/Crumbs.astro'
@@ -114,17 +116,23 @@ const sourceLabel = (u: string) => {
           </p>
         </header>
         {post.summary.ymyl && (
-          <p class="mt-5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm">This guide covers money or legal rules. It is general information, not financial, tax or legal advice. Facts were last checked on {formatDisplayDate(post.summary.lastChecked)}; confirm on the official source before you act.</p>
+          <NoticeView
+            className="mt-5 border-amber-500/40 bg-amber-500/10"
+            text={`This guide covers money or legal rules. It is general information, not financial, tax or legal advice. Facts were last checked on ${formatDisplayDate(post.summary.lastChecked)}; confirm on the official source before you act.`}
+          />
         )}
-        <aside aria-label="TL;DR" class="mt-5 rounded-lg border bg-muted/50 p-4">
-          <p class="mb-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">TL;DR</p>
-          <p class="leading-relaxed">{post.summary.tldr}</p>
+        <aside aria-label="TL;DR" class="mt-5">
+          <NoticeView title="TL;DR" text={post.summary.tldr} className="bg-muted/50" />
         </aside>
         {toc.length > 0 && (
-          <details class="mt-5 rounded-lg border bg-card p-4 xl:hidden">
-            <summary class="cursor-pointer font-semibold">On this page</summary>
-            <ul class="mt-2 grid gap-1">{toc.map((h) => <li class={h.depth === 3 ? 'pl-3' : ''}><a class="text-sm hover:underline" href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
-          </details>
+          <Card size="sm" className="mt-5 xl:hidden">
+            <CardContent>
+              <details>
+                <summary class="cursor-pointer font-semibold">On this page</summary>
+                <ul class="mt-2 grid gap-1">{toc.map((h) => <li class={h.depth === 3 ? 'pl-3' : ''}><a class="text-sm hover:underline" href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+              </details>
+            </CardContent>
+          </Card>
         )}
         <div class="prose mt-8"><post.Content components={components} /></div>
         {post.summary.sources.length > 0 && (
